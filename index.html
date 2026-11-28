@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Mini e-shop">
         <title>Shopping Focus</title>
         
-        <!--CSS files-->
+        <!-- CSS files -->
         <link rel="stylesheet" href="./styles.css">
     </head>
     <body>
@@ -16,23 +16,22 @@
             </div>    
         </header>
         <main>
+            <!-- Customer Registration Section -->
             <section>
                 <h2>Customer Form</h2>
                 <form id="customerForm" novalidate>
-                    
                     <div class="grid-2">
                         <div class="form-group">
                             <label for="firstName">First Name:</label>
-                            <input type="text" id="firstName" required pattern="^[Α-ΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ\s\-]+$">
+                            <input type="text" id="firstName" required pattern="^[ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ\s\-]+$">
                             <div id="firstNameMsg" class="validation-msg"></div>
                         </div>
                         <div class="form-group">
                             <label for="lastName">Last Name:</label>
-                            <input type="text" id="lastName" required pattern="^[Α-ΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ\s\-]+$">
+                            <input type="text" id="lastName" required pattern="^[ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ\s\-]+$">
                             <div id="lastNameMsg" class="validation-msg"></div>
                         </div>
                     </div>
-                    
                     
                     <div class="grid-2">
                         <div class="form-group">
@@ -41,7 +40,7 @@
                             <div id="emailMsg" class="validation-msg"></div>
                         </div>
                         <div class="form-group">
-                            <label for="regDate">Registration Date</label>
+                            <label for="regDate">Registration Date:</label>
                             <input type="date" id="regDate" required>
                             <div id="regDateMsg" class="validation-msg"></div>
                         </div>
@@ -52,9 +51,9 @@
                             <label for="password">Password:</label>
                             <input type="password" id="password" required minlength="8">
                             <div class="password-rules">
-                                <div id="rule-length" class="rule-item">At least 8 character long</div>
-                                <div id="rule-char" class="rule-item">At least 1 letter</div>
-                                <div id="rule-symbol" class="rule-item">At least 1 symbol</div>
+                                <div id="rule-length" class="rule-item">❌ At least 8 characters long</div>
+                                <div id="rule-char" class="rule-item">❌ At least 1 letter and 1 number</div>
+                                <div id="rule-symbol" class="rule-item">❌ At least 1 symbol (!@#$%^&*)</div>
                             </div>
                         </div>
                         <div class="form-group">
@@ -67,6 +66,7 @@
                 </form>
             </section>
             
+            <!-- Mini e-shop Product CRUD Section -->
             <section>
                 <h2>Mini e-shop</h2>
                 
@@ -78,42 +78,44 @@
                             <input type="text" id="productName" required>
                         </div>
                         <div class="form-group">
-                            <label for="productCategoty">Category:</label>
-                            <select name="categoty" id="productCategory" required>
-                                <option value="">Choose a Category</option>    
-                                <option value="toys">Toys</option>
-                                <option value="food">Food</option>
-                                <option value="houses">Houses</option>
-                            </select>
+                            <label for="productCategory">Category:</label>
+                            <input type="text" id="productCategory" name="category" list="categorySuggestions" placeholder="Choose or type a category..." required>
+                            <datalist id="categorySuggestions"></datalist>
                         </div>
                     </div>
                     <div class="grid-2">
                         <div class="form-group">
                             <label for="productPrice">Price:</label>
-                            <input type="number" id="productPrice" step="0.5" min="0.5" required>
+                            <input type="number" id="productPrice" step="0.01" min="0.01" required>
                         </div>
                         <div class="form-group">
-                            <label for="productAvailability">Availability</label>
+                            <label for="productAvailability">Availability:</label>
                             <select id="productAvailability">
-                                <option value="true">In Stock</option>
-                                <option value="false">Out of Stock</option>
+                                <option value="true">Available</option>
+                                <option value="false">Unavailable</option>
                             </select>
                         </div>
                     </div>
-                    <div style="display: flex; gap: 10px;">
-                        <button type="submit" id="saveProductBtn">Save</button>
-                        <button type="button" id="cancelEditBtn" class="btn-secondary" style="display:none;">Ακύρωση</button>
+                    <div class="form-actions">
+                        <button type="submit" id="saveProductBtn">Add Product</button>
+                        <button type="button" id="cancelEditBtn" class="btn-secondary" style="display:none;">Cancel</button>
                     </div>
                 </form>
                 
+                <!-- Search, Filters & Import/Export Controls -->
                 <div class="controlBar">
                     <div id="searchBar">
-                        <input type="text" id="searchInput" placeholder="Search...">
+                        <input type="text" id="searchInput" placeholder="Search by name or category...">
                         <select id="categoryFilter">
-                            <option value="">All</option>
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="availabilityFilter">
+                            <option value="">All Availability</option>
+                            <option value="true">Available</option>
+                            <option value="false">Unavailable</option>
                         </select>
                     </div>
-                    <div style="display: flex; gap: 8px;">
+                    <div class="toolbar-buttons">
                         <button type="button" class="btn-secondary" onclick="productStore.exportJSON()">Export to JSON</button>
                         <button type="button" class="btn-secondary" onclick="productStore.exportCSV()">Export to CSV</button>
                         <button type="button" class="btn-secondary" onclick="document.getElementById('importFile').click()">Upload JSON</button>
@@ -121,20 +123,19 @@
                     </div>
                 </div>
                 
+                <!-- Products Table -->
                 <div class="table-responsive">
                     <table>
                         <thead>
                             <tr>
-                                <th onclick="productStore.sortProducts('name')">Name</th>
-                                <th onclick="productStore.sortProducts('category')">Category</th>
-                                <th onclick="productStore.sortProducts('price')">Price</th>
-                                <th>Availability</th>
+                                <th onclick="productStore.sortProducts('name')">Name ⇅</th>
+                                <th onclick="productStore.sortProducts('category')">Category ⇅</th>
+                                <th onclick="productStore.sortProducts('price')">Price ⇅</th>
+                                <th onclick="productStore.sortProducts('availability')">Availability ⇅</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="productTableBody">
-                            
-                        </tbody>
+                        <tbody id="productTableBody"></tbody>
                     </table>
                 </div>
                 <div id="noProductsMsg" class="not-found" style="display: none;">No Products Found</div>
